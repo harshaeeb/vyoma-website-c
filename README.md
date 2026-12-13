@@ -1,30 +1,44 @@
-# Vyoma Website
+# Vyoma shop
 
-Static website for **Vyoma Wellness Group**: Vyoma Incense (five signature fragrances in a 5-Pack and a 10-Pack Starter Kit) and Vyoma Wellness (the nightly ritual app, coming soon). Plain HTML and CSS: no build step, no server.
+Online shop for Vyoma incense: three sets and five single fragrances, with a cart and Stripe Checkout.
+Static pages plus three small Cloudflare Pages Functions and a D1 database for stock. No packages to install.
 
-> This repo is **public** and every file in it is served on the live site. Business plans, pitch decks, costs and strategy docs live in a separate private repo. Never commit them here.
+> **This repo is public.** Never commit business plans, costs, supplier details or keys.
 
-## Files
+**Checkout is closed** until the steps in [GO_LIVE.md](GO_LIVE.md) are done.
 
-| File | Page |
-|------|------|
-| `index.html` | Home: the group, both brands, the collection |
-| `fragrances.html` | Vyoma Incense: five fragrance profiles, packs, burn-with-care directions |
-| `wellness.html` | Vyoma Wellness: the app, the four-step ritual, waitlist form |
-| `wholesale.html` | Wholesale program for stores and studios |
-| `contact.html` | Contact form (Formspree) and FAQ; `?type=wholesale\|order\|gifting\|samples\|app` pre-selects the enquiry type |
-| `policies/` | Legal center plus terms, privacy, refund, shipping and accessibility policies |
-| `shared.css` | Shared stylesheet (palette, nav, footer, v3 components) |
-| `assets/` | Web-sized logos used by every page |
-| `_headers` | Response headers for Cloudflare Pages |
-| `Vyoma_*.png` | Full-size source logos (not referenced by pages) |
+## Change something
 
-Forms post to Formspree (`https://formspree.io/f/maqrjwyo`). The waitlist form on `wellness.html` sends `inquiry_type = Vyoma Wellness app waitlist`.
+| To change | Edit |
+|---|---|
+| Products, prices, shipping, contact email, the checkout switch | `src/catalog.mjs` |
+| Policies | `src/policies.mjs` |
+| Page layout and wording | `build.mjs` |
+| Styles / browser script | `src/styles.css` / `src/shop.client.js` |
+| Images, fonts, redirects, headers | `src/static/` |
+
+Then:
+
+```bash
+node build.mjs        # writes public/ (commit it; never edit public/ by hand)
+node --test           # 16 tests, including "public/ is up to date"
+npx wrangler pages dev   # local preview
+```
+
+Work on a branch and open a PR. Merging to `main` publishes the site.
+A new product also needs a row in `db/schema.sql` and in both databases.
+
+## How an order works
+
+1. The cart lives in the customer's browser and holds only product codes and quantities.
+2. `functions/api/checkout.js` looks up prices in the catalog, takes the stock, and opens a Stripe page.
+3. Stripe collects the address, tax and payment, then calls `functions/api/stripe-webhook.js`.
+4. Paid: the stock stays taken. Not paid within 31 minutes: the stock goes back.
+
+The database refuses to go below zero, so the shop can't oversell.
 
 ## Hosting
 
-The site currently runs on GitHub Pages from `main` (root) at `https://harshaeeb.github.io/vyoma-website-c/`. For Cloudflare Pages, use: framework preset **None**, build command **empty**, output directory **`/`**, production branch **`main`**. See DEVLOG.md for details.
-
-## Local preview
-
-Open any `.html` file directly in a browser.
+Cloudflare Pages project `vyoma-website`, settings in `wrangler.jsonc`.
+Live: https://vyoma-website-1tp.pages.dev/
+Databases: `vyoma-shop` (live) and `vyoma-shop-preview` (branch previews).

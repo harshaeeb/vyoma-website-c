@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+
+Sitemap: https://vyoma-website-1tp.pages.dev/sitemap.xml

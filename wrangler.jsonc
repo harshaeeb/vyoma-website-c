@@ -1,0 +1,18 @@
+{
+  // Cloudflare Pages settings. Secrets (Stripe keys) are never stored here: see GO_LIVE.md.
+  "name": "vyoma-website",
+  "pages_build_output_dir": "./public",
+  "compatibility_date": "2026-12-01",
+  "d1_databases": [
+    { "binding": "DB", "database_name": "vyoma-shop", "database_id": "19af1678-dfbf-4084-8576-79077e0a05bb" }
+  ],
+  "env": {
+    // Branch previews: separate test stock, and checkout opens once Stripe TEST keys are added.
+    "preview": {
+      "vars": { "SHOP_OPEN": "true" },
+      "d1_databases": [
+        { "binding": "DB", "database_name": "vyoma-shop-preview", "database_id": "2142d3f5-70b5-4358-bbd9-f9d1fdce10a1" }
+      ]
+    }
+  }
+}
