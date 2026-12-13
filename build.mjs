@@ -87,7 +87,7 @@ const CARE = `<section class="section section--crimson">
   </div>
 </section>`;
 
-const NAV = [['/shop', 'Shop all'], ['/shop#sets', 'Sets'], ['/shop#fragrances', 'Fragrances'], ['/contact', 'Contact']];
+const NAV = [['/shop', 'Shop all'], ['/shop#sets', 'Sets'], ['/shop#fragrances', 'Fragrances'], ['/about', 'About'], ['/contact', 'Contact']];
 const announce = SHOP_OPEN
   ? `Free US shipping on orders of ${freeFrom} or more`
   : `Online checkout opens soon. ${flat} US shipping, free from ${freeFrom}`;
@@ -162,7 +162,7 @@ ${main}
       </div>
       <div>
         <p class="footer__title">Help</p>
-        <ul><li><a href="/contact">Contact and FAQ</a></li>${POLICIES.map((p) => `<li><a href="/policies/${p.slug}">${p.name}</a></li>`).join('')}<li><a href="/wellness">Vyoma app waitlist</a></li></ul>
+        <ul><li><a href="/about">About Vyoma</a></li><li><a href="/contact">Contact and FAQ</a></li>${POLICIES.map((p) => `<li><a href="/policies/${p.slug}">${p.name}</a></li>`).join('')}<li><a href="/wellness">Vyoma app waitlist</a></li></ul>
       </div>
     </div>
     <p class="footer__end">© 2026 ${SITE.seller}, Dallas, Texas. <a href="mailto:${SITE.email}">${SITE.email}</a></p>
@@ -322,6 +322,90 @@ add({
     <p class="lede" style="margin-top:1.4rem">We’ll email you a receipt now and a tracking number when your order ships. Most orders leave within 1–2 business days.</p>
     <p class="body" style="margin-top:1rem">Something wrong? <a class="text-link" href="/contact">Send us a message</a> and include the email address you used at checkout.</p>
     <div class="btn-row"><a class="btn btn--crimson" href="/shop">Keep shopping</a></div>
+  </div>
+</section>`,
+});
+
+// ── About ──
+const TRADITION = {
+  sandalwood: 'Sandalwood paste and incense have been part of temple worship in India for centuries.',
+  rudraksha: 'Rudraksha beads are strung into malas for prayer. Legend says they grew from the tears of Shiva.',
+  loban: 'Loban is frankincense resin, burned to ready a space for prayer.',
+  flora: 'Marigold, jasmine and rose are laid at altars and strung into festival garlands.',
+  bliss: 'Our own modern blend, made for the quiet end of the day.',
+};
+const CS = [
+  ['Calm', 'Scent is a signal that it’s time to slow down.'],
+  ['Craft', 'Our incense is handcrafted in India, where the tradition comes from.'],
+  ['Clarity', 'Every ingredient is listed on every box.'],
+  ['Care', 'Every box comes with burning directions and safety advice.'],
+  ['Community', 'Incense has always brought people together, in temples and at home.'],
+];
+add({
+  path: '/about', title: 'About Us: The Story Behind Our Incense',
+  description: 'Vyoma is Sanskrit for infinite space. Meet the Dallas company bringing Indian incense tradition into modern homes, and the story behind our five scents.',
+  schema: [breadcrumbs([['About', '/about']]), { '@context': 'https://schema.org', '@type': 'AboutPage', name: 'About Vyoma', url: abs('/about'), mainEntity: ORG }],
+  main: `<section class="hero">
+  <div class="container hero__grid">
+    <div>
+      <h1>Ancient tradition, at home in modern life</h1>
+      <div class="story">
+        <p>Vyoma began with a simple question: why should incense make you choose between ancient tradition and a modern home?</p>
+        <p>For centuries in India, a lit stick of incense has marked the moments that matter: the first prayer of the morning, a festival, the end of a long day. We wanted to keep that meaning, and make incense that feels at home on a nightstand in Texas as well as on an altar.</p>
+        <p>So we brought together five traditional and modern Indian fragrances, with clear labels, honest directions and no mystery about what’s inside.</p>
+      </div>
+    </div>
+    <div class="arch hero__arch">${img('botanicals', SETS.find((s) => s.image === 'botanicals').alt, 640, 800, '(max-width: 820px) 230px, 400px', true)}</div>
+  </div>
+</section>
+<section class="section section--blush">
+  <div class="container split">
+    <h2 class="h2">Vyoma means infinite space</h2>
+    <div class="story">
+      <p>It’s a Sanskrit word for the sky, the open space that smoke rises into. We say it VYO‑mah.</p>
+      <p>We chose it because that’s what a few quiet minutes can feel like: a little more space in a full day.</p>
+    </div>
+  </div>
+</section>
+<section class="section">
+  <div class="container split">
+    <div>
+      <h2 class="h2">Why these five fragrances</h2>
+      <p class="lede" style="margin-top:.9rem">Four come from Indian tradition. One is our own.</p>
+      <div class="btn-row"><a class="btn btn--crimson" href="${urlOf(SETS[0])}">Try all five for ${money(SETS[0].price)}</a></div>
+    </div>
+    <dl class="origins">
+      ${FRAGRANCES.map((f) => `<div><dt><a href="${urlOf(f)}">${f.name}</a></dt><dd>${TRADITION[f.slug]}</dd></div>`).join('\n      ')}
+    </dl>
+  </div>
+</section>
+<section class="section section--crimson">
+  <div class="container">
+    <div class="head"><h2 class="h2">Make it a ritual</h2><p class="lede">One stick and a few minutes are enough.</p></div>
+    <ol class="steps">
+      <li><h3 class="h3">Choose</h3><p>Pick the fragrance that suits your mood. Using the same one each evening helps it become a habit.</p></li>
+      <li><h3 class="h3">Light</h3><p>Set the stick in a holder in a well-ventilated room. Light the tip, then gently blow out the flame.</p></li>
+      <li><h3 class="h3">Pause</h3><p>Put your phone away. Sit, stretch, pray or just breathe while it burns.</p></li>
+      <li><h3 class="h3">Close</h3><p>Put the stick out fully before you leave the room or go to sleep.</p></li>
+    </ol>
+  </div>
+</section>
+<section class="section">
+  <div class="container">
+    <div class="head"><h2 class="h2">What we stand for</h2></div>
+    <dl class="values">
+      ${CS.map(([word, line]) => `<div><dt>${word}</dt><dd>${line}</dd></div>`).join('\n      ')}
+    </dl>
+  </div>
+</section>
+<section class="section section--alt">
+  <div class="container split">
+    <h2 class="h2">A small company in Dallas</h2>
+    <div class="story">
+      <p>We’re based in Dallas–Fort Worth and ship across the US. We’re just getting started, so your feedback really does shape what we make next.</p>
+      <p>Tell us which fragrance you love, or which one we’re missing.</p>
+      <div class="btn-row"><a class="btn btn--gold" href="/shop">Shop incense</a><a class="btn btn--ghost" href="/contact">Write to us</a></div>
+    </div>
   </div>
 </section>`,
 });
