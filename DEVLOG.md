@@ -2,6 +2,10 @@
 
 Newest first. See README.md for how the site works and GO_LIVE.md for opening checkout.
 
+## Heading font (2026-12-13)
+
+Lora replaces Bodoni Moda everywhere (headings, prices, accents, social image). The owner found Bodoni's thin strokes hard to read, so don't bring back high-contrast display fonts.
+
 ## Rebuilt as an online shop (2026-12-13)
 
 - **Retail only.** Wholesale, stockist, corporate gifting, brand-group and investor-style content is gone. A wholesale login with its own products and prices is planned later; `/wholesale` redirects to `/shop` with a 302 until then.
