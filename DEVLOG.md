@@ -2,6 +2,10 @@
 
 Newest first. See README.md for how the site works and GO_LIVE.md for opening checkout.
 
+## About page (2026-12-13)
+
+New `/about`, in the menu and footer: the brand story, the name, the five fragrances, a simple ritual, the five Cs and Dallas roots. Owner decisions: told as "we" with no founder named; no grandmother story (it isn't true); only "handcrafted in India" about how it's made. Don't reuse the older brand-story claims (hand-rolled, organic, charcoal-free, fair trade, artisan families).
+
 ## Heading font (2026-12-13)
 
 Lora replaces Bodoni Moda everywhere (headings, prices, accents, social image). The owner found Bodoni's thin strokes hard to read, so don't bring back high-contrast display fonts.
