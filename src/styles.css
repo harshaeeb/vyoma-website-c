@@ -1,8 +1,8 @@
 /* Vyoma shop. Source file: `node build.mjs` copies it to public/ and versions the link.
-   Palette: crimson, saffron, ivory, blush. Type: Bodoni Moda (display) + Jost (text). */
+   Palette: crimson, saffron, ivory, blush. Type: Lora (display) + Jost (text). */
 
-@font-face { font-family: 'Bodoni Moda'; font-style: normal; font-weight: 400 500; font-display: swap; src: url(/assets/fonts/bodoni-moda.woff2) format('woff2'); }
-@font-face { font-family: 'Bodoni Moda'; font-style: italic; font-weight: 400 500; font-display: swap; src: url(/assets/fonts/bodoni-moda-italic.woff2) format('woff2'); }
+@font-face { font-family: 'Lora'; font-style: normal; font-weight: 400 600; font-display: swap; src: url(/assets/fonts/lora.woff2) format('woff2'); }
+@font-face { font-family: 'Lora'; font-style: italic; font-weight: 400 600; font-display: swap; src: url(/assets/fonts/lora-italic.woff2) format('woff2'); }
 @font-face { font-family: 'Jost'; font-style: normal; font-weight: 400 500; font-display: swap; src: url(/assets/fonts/jost.woff2) format('woff2'); }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -13,7 +13,7 @@
   --ivory: #FAF6EF; --ivory-dk: #F0E8D8; --blush: #F0DAD1;
   --ink: #4A0000; --ink-soft: #7A3A2E;
   --rule: rgba(103,0,0,.14); --gold-line: rgba(245,165,42,.55);
-  --ff-serif: 'Bodoni Moda', 'Didot', Georgia, serif;
+  --ff-serif: 'Lora', Georgia, serif;
   --ff-sans: 'Jost', 'Futura', 'Avenir Next', sans-serif;
   --ease: .3s ease;
 }
@@ -30,10 +30,10 @@ button { font: inherit; color: inherit; }
 .skip:focus { top: 0; }
 
 /* Type */
-h1, .h1 { font-family: var(--ff-serif); font-weight: 400; font-size: clamp(2.6rem, 5.4vw, 4.6rem); line-height: 1.02; letter-spacing: -.02em; color: var(--crimson-dk); text-wrap: balance; }
+h1, .h1 { font-family: var(--ff-serif); font-weight: 500; font-size: clamp(2.3rem, 4.6vw, 3.7rem); line-height: 1.12; letter-spacing: -.01em; color: var(--crimson-dk); text-wrap: balance; }
 h1 em { display: block; color: var(--crimson); }
-.h2 { font-family: var(--ff-serif); font-weight: 400; font-size: clamp(2rem, 4vw, 3.1rem); line-height: 1.08; letter-spacing: -.015em; color: var(--crimson-dk); text-wrap: balance; }
-.h3 { font-family: var(--ff-serif); font-weight: 500; font-size: 1.5rem; line-height: 1.2; color: var(--crimson-dk); }
+.h2 { font-family: var(--ff-serif); font-weight: 500; font-size: clamp(1.8rem, 3.3vw, 2.5rem); line-height: 1.2; letter-spacing: -.005em; color: var(--crimson-dk); text-wrap: balance; }
+.h3 { font-family: var(--ff-serif); font-weight: 500; font-size: 1.35rem; line-height: 1.2; color: var(--crimson-dk); }
 .lede { font-size: 1.15rem; color: var(--ink-soft); max-width: 34em; }
 .body { color: var(--ink-soft); max-width: 38em; }
 .fine { font-size: .9rem; color: var(--ink-soft); line-height: 1.6; }
@@ -92,7 +92,7 @@ h1 em { display: block; color: var(--crimson); }
 /* Home hero */
 .hero { padding: 4.5rem 0 5rem; background: radial-gradient(70% 60% at 85% 40%, rgba(245,165,42,.22), transparent 60%), linear-gradient(180deg, var(--blush) 0%, var(--ivory) 100%); }
 .hero__grid { display: grid; grid-template-columns: 1.4fr auto; gap: 4rem; align-items: center; }
-.hero h1 { font-size: clamp(2.8rem, 6vw, 5.2rem); }
+.hero h1 { font-size: clamp(2.5rem, 5vw, 4.2rem); }
 .hero .lede { margin-top: 1.6rem; }
 .hero__arch { width: 400px; height: 500px; }
 .page-head { padding: 4rem 0 3rem; background: linear-gradient(180deg, var(--blush) 0%, var(--ivory) 100%); }
@@ -107,13 +107,13 @@ h1 em { display: block; color: var(--crimson); }
 .card__name a:hover, .plate__name a:hover { color: var(--crimson-lt); text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; }
 .card__desc { color: var(--ink-soft); margin-top: .5rem; }
 .card__buy { margin-top: auto; padding-top: 1.4rem; }
-.price { font-family: var(--ff-serif); font-size: 2.2rem; line-height: 1; color: var(--crimson); }
+.price { font-family: var(--ff-serif); font-size: 2rem; font-weight: 500; line-height: 1; color: var(--crimson); }
 .price__unit { color: var(--ink-soft); font-size: .95rem; margin: .4rem 0 1.1rem; }
 .badge { position: absolute; top: 1rem; left: 1rem; z-index: 1; background: var(--saffron); color: var(--crimson-dk); font-weight: 500; padding: .25rem .9rem; border-radius: 999px; font-size: .88rem; }
 .plates { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.5rem; }
 .plate { display: flex; flex-direction: column; text-align: center; }
 .plate .arch { display: block; aspect-ratio: 3 / 4; width: 100%; max-width: 220px; margin: 0 auto 1.1rem; }
-.plate__name { font-family: var(--ff-serif); font-weight: 400; font-style: italic; font-size: 1.55rem; line-height: 1.2; color: var(--crimson-dk); }
+.plate__name { font-family: var(--ff-serif); font-weight: 500; font-style: italic; font-size: 1.4rem; line-height: 1.2; color: var(--crimson-dk); }
 .plate__desc { color: var(--ink-soft); font-size: 1rem; line-height: 1.5; margin: .4rem 0 .9rem; }
 .plate__buy { margin-top: auto; }
 .plate__price { font-size: 1.15rem; font-weight: 500; color: var(--crimson); margin-bottom: .7rem; }
@@ -138,9 +138,9 @@ h1 em { display: block; color: var(--crimson); }
 .product__photo { border-radius: 20px; overflow: hidden; }
 .product__photo img { width: 100%; height: auto; max-height: 620px; object-fit: cover; }
 .product__photo.arch { width: min(420px, 100%); margin: 0 auto; border-radius: 999px 999px 6px 6px; }
-.product h1 { font-size: clamp(2.4rem, 4.6vw, 3.8rem); }
+.product h1 { font-size: clamp(2.1rem, 3.8vw, 3rem); }
 .product__mood { font-family: var(--ff-serif); font-style: italic; font-size: 1.25rem; color: var(--saffron-ink); margin-top: .5rem; }
-.product .price { font-size: 2.9rem; margin-top: 1.5rem; }
+.product .price { font-size: 2.4rem; margin-top: 1.5rem; }
 .product__desc { color: var(--ink-soft); font-size: 1.12rem; margin: 1.1rem 0 1.6rem; }
 .product .ticks { margin-bottom: 2rem; }
 .buy { display: flex; flex-wrap: wrap; align-items: end; gap: 1rem; }
@@ -159,7 +159,7 @@ h1 em { display: block; color: var(--crimson); }
 .cart__list { list-style: none; border-top: 1px solid var(--rule); }
 .line { display: grid; grid-template-columns: 92px 1fr auto; gap: 1.3rem; align-items: center; padding: 1.4rem 0; border-bottom: 1px solid var(--rule); }
 .line img { width: 92px; height: 92px; border-radius: 12px; object-fit: cover; }
-.line__name { font-family: var(--ff-serif); font-size: 1.3rem; line-height: 1.25; color: var(--crimson-dk); }
+.line__name { font-family: var(--ff-serif); font-size: 1.2rem; font-weight: 500; line-height: 1.25; color: var(--crimson-dk); }
 .line__each { color: var(--ink-soft); font-size: .98rem; }
 .line__controls { display: flex; align-items: center; gap: 1rem; margin-top: .5rem; }
 .line__controls .qty { min-height: 44px; }
@@ -191,7 +191,7 @@ h1 em { display: block; color: var(--crimson); }
 
 /* FAQ */
 .faq details { border-bottom: 1px solid var(--rule); }
-.faq summary { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 1.2rem 0; font-family: var(--ff-serif); font-size: 1.3rem; line-height: 1.35; color: var(--crimson-dk); cursor: pointer; list-style: none; }
+.faq summary { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 1.2rem 0; font-family: var(--ff-serif); font-size: 1.15rem; font-weight: 500; line-height: 1.35; color: var(--crimson-dk); cursor: pointer; list-style: none; }
 .faq summary::-webkit-details-marker { display: none; }
 .faq summary::after { content: "+"; font-family: var(--ff-sans); font-size: 1.6rem; line-height: 1; color: var(--saffron-ink); }
 .faq details[open] summary::after { content: "\2212"; }
@@ -210,7 +210,7 @@ h1 em { display: block; color: var(--crimson); }
 .policy__toc a { display: block; padding: .4rem .9rem; border-left: 2px solid var(--rule); color: var(--ink-soft); line-height: 1.4; }
 .policy__toc a:hover { color: var(--crimson); border-color: var(--saffron-dk); }
 .prose { max-width: 46rem; }
-.prose h2 { font-family: var(--ff-serif); font-weight: 400; font-size: 1.75rem; line-height: 1.25; color: var(--crimson); margin: 2.6rem 0 .8rem; }
+.prose h2 { font-family: var(--ff-serif); font-weight: 500; font-size: 1.55rem; line-height: 1.25; color: var(--crimson); margin: 2.6rem 0 .8rem; }
 .prose section:first-of-type h2 { margin-top: 1.4rem; }
 .prose h3 { font-size: 1.08rem; font-weight: 500; margin: 1.5rem 0 .4rem; }
 .prose p, .prose li, .prose td { color: var(--ink-soft); }
