@@ -1,0 +1,16 @@
+# Cloudflare Pages response headers
+/*
+  Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self' https://formspree.io; form-action 'self' https://formspree.io; frame-ancestors 'none'; base-uri 'self'; object-src 'none'
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+/assets/*
+  Cache-Control: public, max-age=604800
+
+# Both are linked with a ?v= code that changes with the content.
+/styles.css
+  Cache-Control: public, max-age=31536000, immutable
+/shop.js
+  Cache-Control: public, max-age=31536000, immutable
